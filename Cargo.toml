@@ -1,0 +1,31 @@
+[package]
+name = "memoryd-fs"
+version = "0.1.0"
+edition = "2021"
+description = "Jailed ls/cat/grep commands scoped to a memoryd memory-layer filesystem"
+license = "MIT"
+
+[lib]
+name = "memfs"
+path = "src/lib.rs"
+
+# Binaries are auto-discovered from src/bin/, but listed explicitly for clarity.
+[[bin]]
+name = "mls"
+path = "src/bin/mls.rs"
+
+[[bin]]
+name = "mcat"
+path = "src/bin/mcat.rs"
+
+[[bin]]
+name = "mgrep"
+path = "src/bin/mgrep.rs"
+
+[dependencies]
+regex = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
