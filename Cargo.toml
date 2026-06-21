@@ -22,10 +22,24 @@ path = "src/bin/mcat.rs"
 name = "mgrep"
 path = "src/bin/mgrep.rs"
 
+# The FUSE mount. Only built with `--features fuse`, so the default build of the
+# CLI tools needs no libfuse/pkg-config toolchain installed.
+[[bin]]
+name = "memoryfs"
+path = "src/bin/memoryfs.rs"
+required-features = ["fuse"]
+
 [dependencies]
+fuser = { version = "0.17.0", optional = true }
+libc = { version = "0.2.186", optional = true }
 regex = "1"
 
 [profile.release]
 opt-level = 3
 lto = true
 strip = true
+
+[features]
+# Enables the `memoryfs` FUSE binary. Requires a libfuse-compatible provider
+# (fuse-t recommended on macOS) and pkg-config at build time.
+fuse = ["dep:fuser", "dep:libc"]
