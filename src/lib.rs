@@ -15,6 +15,8 @@ use std::ffi::OsString;
 use std::fmt;
 use std::path::{Component, Path, PathBuf};
 
+pub mod recall;
+
 /// Default location of the memory-layer vault when `$MEMORYD_ROOT` is unset.
 pub const DEFAULT_ROOT: &str = "~/.memoryd/vault";
 
